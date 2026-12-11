@@ -294,7 +294,7 @@ object EntryNumberRequests extends ServicesConfiguration with RequestUtils {
 
   def getUploadDocumentsChooseFilePage: HttpRequestBuilder =
     http("get upload documents choose file page")
-      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-file": String)
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
       .check(saveFileUploadUrl)
       .check(saveCallBack)
       .check(saveAmazonDate)
@@ -310,7 +310,6 @@ object EntryNumberRequests extends ServicesConfiguration with RequestUtils {
       .check(saveSessionId)
       .check(savePolicy)
       .check(status.is(200))
-      .check(regex("""data-file-upload-check-status-url="(.*)"""").saveAs("fileVerificationUrl"))
       .check(regex("Add documents to support your claim"))
 
   def postUploadDocumentsChoosefilesPage: HttpRequestBuilder =
@@ -367,9 +366,15 @@ object EntryNumberRequests extends ServicesConfiguration with RequestUtils {
 
   def getUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =
     http("get upload customs documents choose files page")
-      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-file": String)
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
       .check(status.is(200))
       .check(regex("Add documents to support your claim"))
+
+  def getUploadedFilesPage: HttpRequestBuilder =
+    http("get uploaded files page")
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
+      .check(status.is(200))
+      .check(regex("""data-status-url\s*=\s*"([^"]+)"""").saveAs("fileVerificationUrl"))
 
   def getFileVerificationStatusPage: List[ActionBuilder] =
     asLongAs(session => session("fileStatus").asOption[String].forall(s => s == "WAITING" || s == "NOT_UPLOADED"))(

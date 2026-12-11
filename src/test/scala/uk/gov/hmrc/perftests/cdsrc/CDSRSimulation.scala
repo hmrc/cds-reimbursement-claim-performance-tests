@@ -86,7 +86,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         getRejectedGoodsChooseFilesPage,
         getRejectedGoodsUploadCustomsDocumentsChooseFilePage,
         postRejectedGoodsUploadCustomsDocumentsChooseFilePage,
-        getRejectedGoodsSingleScanProgressWaitPage
+        getRejectedGoodsSingleScanProgressWaitPage,
+        getUploadedFilesPage
       ) ++
       getFileVerificationStatusPage ++
       List[ActionBuilder](
@@ -153,7 +154,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         getRejectedGoodsMultipleChooseFilesPage,
         getRejectedGoodsUploadCustomsDocumentsChooseFilePage,
         postRejectedGoodsUploadCustomsDocumentsChooseFilePage,
-        getRejectedGoodsSingleScanProgressWaitPage
+        getRejectedGoodsSingleScanProgressWaitPage,
+        getUploadedFilesPage
       ) ++
       getFileVerificationStatusPage ++
       List[ActionBuilder](
@@ -248,7 +250,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         postRejectedGoodsUploadCustomsDocumentsChooseFilePage,
         getRejectedGoodsSingleScanProgressWaitPage,
         getRejectedGoodsScheduledContactDetailsPage,
-        postRejectedGoodsScheduledChangeContactDetailsPage
+        postRejectedGoodsScheduledChangeContactDetailsPage,
+        getUploadedFilesPage
       ) ++
       getFileVerificationStatusPage ++
       List[ActionBuilder](
@@ -304,7 +307,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         getOverpaymentsChooseFilesPage,
         getOverpaymentsUploadCustomsDocumentsChooseFilePage,
         postOverpaymentsUploadCustomsDocumentsChooseFilePage,
-        getOverpaymentsScanProgressWaitPage
+        getOverpaymentsScanProgressWaitPage,
+        getOverpaymentsUploadedFilesPage
       ) ++
       getOverpaymentsFileVerificationStatusPage ++
       List[ActionBuilder](
@@ -361,7 +365,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         postOverpaymentsUploadCustomsDocumentsChooseFilePage,
         getOverpaymentsScanProgressWaitPage,
         getOverpaymentsMultipleChangeContactDetailsPage,
-        postOverpaymentsMultipleChangeContactDetailsPage
+        postOverpaymentsMultipleChangeContactDetailsPage,
+        getOverpaymentsUploadedFilesPage
       ) ++
       getOverpaymentsFileVerificationStatusPage ++
       List[ActionBuilder](
@@ -473,6 +478,7 @@ class CDSRSimulation extends PerformanceTestRunner {
         getOverpaymentsUploadCustomsDocumentsChooseFilePage,
         postOverpaymentsUploadCustomsDocumentsChooseFilePage,
         getOverpaymentsScanProgressWaitPage,
+        getOverpaymentsUploadedFilesPage,
         getOverpaymentsScheduledContactDetailsPage,
         postOverpaymentsScheduledChangeContactDetailsPage
       ) ++
@@ -591,7 +597,8 @@ class CDSRSimulation extends PerformanceTestRunner {
         getSecuritiesChooseFilesPage,
         getSecuritiesCustomsDocumentsChooseFilePage,
         postSecuritiesUploadCustomsDocumentsChooseFilePage,
-        getSecuritiesSingleScanProgressWaitPage
+        getSecuritiesSingleScanProgressWaitPage,
+        getUploadedFilesPage
       ) ++
       getFileVerificationStatusPage ++
       List[ActionBuilder](

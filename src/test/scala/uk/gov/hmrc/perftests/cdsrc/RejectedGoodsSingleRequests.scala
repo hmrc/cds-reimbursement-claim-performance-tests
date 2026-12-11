@@ -355,7 +355,7 @@ object RejectedGoodsSingleRequests extends ServicesConfiguration with RequestUti
 
   def getRejectedGoodsUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =
     http("get upload documents choose file page")
-      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-file": String)
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
       .check(saveFileUploadUrl)
       .check(saveCallBack)
       .check(saveAmazonDate)
@@ -371,7 +371,6 @@ object RejectedGoodsSingleRequests extends ServicesConfiguration with RequestUti
       .check(saveSessionId)
       .check(savePolicy)
       .check(status.in(200, 303))
-      .check(regex("""data-file-upload-check-status-url="(.*)"""").saveAs("fileVerificationUrl"))
       .check(regex("Upload (.*)"))
 
   def postRejectedGoodsUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =

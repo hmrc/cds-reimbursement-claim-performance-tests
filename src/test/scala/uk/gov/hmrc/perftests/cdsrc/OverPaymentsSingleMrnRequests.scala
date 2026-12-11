@@ -335,7 +335,7 @@ object OverPaymentsSingleMrnRequests extends ServicesConfiguration with RequestU
 
   def getOverpaymentsUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =
     http("get upload documents choose file page")
-      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-file": String)
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
       .check(saveFileUploadUrl)
       .check(saveCallBack)
       .check(saveAmazonDate)
@@ -351,7 +351,6 @@ object OverPaymentsSingleMrnRequests extends ServicesConfiguration with RequestU
       .check(saveSessionId)
       .check(savePolicy)
       .check(status.is(200))
-      .check(regex("""data-file-upload-check-status-url="(.*)"""").saveAs("fileVerificationUrl"))
       .check(regex("Upload (.*)"))
 
   def postOverpaymentsUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =
@@ -383,6 +382,12 @@ object OverPaymentsSingleMrnRequests extends ServicesConfiguration with RequestU
     http("get scan progress wait page")
       .get("#{UpscanResponseSuccess}")
       .check(status.in(303, 200))
+
+  def getOverpaymentsUploadedFilesPage: HttpRequestBuilder =
+    http("get uploaded files page")
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
+      .check(status.is(200))
+      .check(regex("""data-status-url\s*=\s*"([^"]+)"""").saveAs("fileVerificationUrl"))
 
   def getOverpaymentsFileVerificationStatusPage: List[ActionBuilder] =
     asLongAs(session => session("fileStatus").asOption[String].forall(s => s == "WAITING" || s == "NOT_UPLOADED"))(

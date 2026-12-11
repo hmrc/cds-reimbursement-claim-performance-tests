@@ -398,7 +398,7 @@ object SecuritiesSingleRequests extends ServicesConfiguration with RequestUtils 
 
   def getSecuritiesCustomsDocumentsChooseFilePage: HttpRequestBuilder =
     http("get upload documents choose file page")
-      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-file": String)
+      .get(s"$baseUrlUploadCustomsDocuments/upload-customs-documents/choose-files": String)
       .check(saveFileUploadUrl)
       .check(saveCallBack)
       .check(saveAmazonDate)
@@ -414,7 +414,6 @@ object SecuritiesSingleRequests extends ServicesConfiguration with RequestUtils 
       .check(saveSessionId)
       .check(savePolicy)
       .check(status.is(200))
-      .check(regex("""data-file-upload-check-status-url="(.*)"""").saveAs("fileVerificationUrl"))
       .check(regex("Upload (.*)"))
 
   def postSecuritiesUploadCustomsDocumentsChooseFilePage: HttpRequestBuilder =

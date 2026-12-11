@@ -163,7 +163,6 @@ object RejectedGoodsScheduledRequests extends ServicesConfiguration with Request
       .check(saveSessionId)
       .check(savePolicy)
       .check(status.is(200))
-      .check(regex("""data-file-upload-check-status-url="(.*)"""").saveAs("fileVerificationUrl"))
       .check(bodyString.transform(_.contains("Add your claim details")).is(true))
 
   def postRejectedGoodsScheduledUploadDocumentsChooseFilePagePage: HttpRequestBuilder =
